@@ -1,0 +1,188 @@
+{
+  "model_info": {
+    "ticker": "META",
+    "formerly": "FB (Facebook)",
+    "ipo_date": "2012-05-18",
+    "data_end": "2026-04-01",
+    "total_observations": 3487,
+    "train_observations": 3427,
+    "test_observations": 60,
+    "log_transform": true,
+    "arima_order_selected": [
+      0,
+      1,
+      0
+    ],
+    "selection_method": "auto_arima (AIC criterion)",
+    "auto_arima_aic": -15545.3921,
+    "auto_arima_bic": -15533.1138
+  },
+  "descriptive_stats": {
+    "mean_price": 226.9933,
+    "std_price": 185.0249,
+    "min_price": 17.5919,
+    "max_price": 788.149,
+    "ipo_price": 37.9323,
+    "last_price": 579.23,
+    "median_price": 173.1611,
+    "skewness": 1.2949,
+    "kurtosis": 0.8224
+  },
+  "stationarity_tests": {
+    "levels": {
+      "series": "log_close (levels)",
+      "adf_statistic": -1.42151,
+      "p_value": 0.571922,
+      "used_lag": 10,
+      "n_obs": 3476,
+      "critical_values": {
+        "1%": -3.4322,
+        "5%": -2.8624,
+        "10%": -2.5672
+      },
+      "is_stationary": false
+    },
+    "first_difference": {
+      "series": "log_return (1st diff)",
+      "adf_statistic": -19.788679,
+      "p_value": 0.0,
+      "used_lag": 9,
+      "n_obs": 3476,
+      "critical_values": {
+        "1%": -3.4322,
+        "5%": -2.8624,
+        "10%": -2.5672
+      },
+      "is_stationary": true
+    }
+  },
+  "model_performance": {
+    "ARIMA(0, 1, 0)": {
+      "model": "ARIMA(0, 1, 0)",
+      "MAE": 11.8214,
+      "RMSE": 16.6623,
+      "MAPE": 1.8655,
+      "Directional_Accuracy_pct": 52.5424
+    },
+    "ARIMA_1_1_1": {
+      "model": "ARIMA(1,1,1)",
+      "MAE": 11.8214,
+      "RMSE": 16.6623,
+      "MAPE": 1.8655,
+      "Directional_Accuracy_pct": 52.5424
+    },
+    "Naive_RandomWalk": {
+      "model": "Naive (RW)",
+      "MAE": 11.8214,
+      "RMSE": 16.6623,
+      "MAPE": 1.8655,
+      "Directional_Accuracy_pct": 52.5424
+    }
+  },
+  "residual_diagnostics": {
+    "ljung_box_lag10": {
+      "statistic": 8.918,
+      "p_value": 0.5399
+    },
+    "ljung_box_lag20": {
+      "statistic": 11.752,
+      "p_value": 0.9243
+    },
+    "jarque_bera": {
+      "statistic": 917216493.1034,
+      "p_value": 0.0,
+      "skewness": 46.6677,
+      "excess_kurtosis": 2532.7353
+    },
+    "residual_mean": 0.00189365,
+    "residual_std": 0.066943
+  },
+  "forecast_30day": {
+    "origin_date": "2026-04-01",
+    "origin_price": 579.23,
+    "day1": {
+      "date": "2026-04-02",
+      "forecast": 579.23,
+      "lower_95": 551.48,
+      "upper_95": 608.38
+    },
+    "day15": {
+      "date": "2026-04-22",
+      "forecast": 579.23,
+      "lower_95": 478.94,
+      "upper_95": 700.53
+    },
+    "day30": {
+      "date": "2026-05-13",
+      "forecast": 579.23,
+      "lower_95": 442.66,
+      "upper_95": 757.93
+    }
+  },
+  "stress_testing": [
+    {
+      "period": "COVID Crash",
+      "start": "2020-02-03",
+      "end": "2020-04-30",
+      "obs": 62,
+      "start_price": 202.6,
+      "end_price": 203.12,
+      "total_return_pct": 0.25,
+      "daily_vol_pct": 4.178,
+      "max_drawdown_pct": -32.96
+    },
+    {
+      "period": "COVID Recovery",
+      "start": "2020-05-01",
+      "end": "2021-09-30",
+      "obs": 358,
+      "start_price": 200.7,
+      "end_price": 336.75,
+      "total_return_pct": 67.79,
+      "daily_vol_pct": 2.1129,
+      "max_drawdown_pct": -19.17
+    },
+    {
+      "period": "2022 Drawdown",
+      "start": "2022-01-03",
+      "end": "2022-12-30",
+      "obs": 251,
+      "start_price": 335.9,
+      "end_price": 119.4,
+      "total_return_pct": -64.45,
+      "daily_vol_pct": 4.0555,
+      "max_drawdown_pct": -73.74
+    },
+    {
+      "period": "AI Surge 2023",
+      "start": "2023-01-03",
+      "end": "2023-12-29",
+      "obs": 250,
+      "start_price": 123.77,
+      "end_price": 351.2,
+      "total_return_pct": 183.76,
+      "daily_vol_pct": 2.509,
+      "max_drawdown_pct": -12.97
+    },
+    {
+      "period": "2024 Bull Run",
+      "start": "2024-01-02",
+      "end": "2024-12-31",
+      "obs": 252,
+      "start_price": 343.59,
+      "end_price": 583.17,
+      "total_return_pct": 69.73,
+      "daily_vol_pct": 2.2979,
+      "max_drawdown_pct": -18.43
+    }
+  ],
+  "arima_fit_summary": {
+    "aic": -15543.5955,
+    "bic": -15537.4563,
+    "hqic": -15541.4021,
+    "log_likelihood": 7772.7977,
+    "params": {
+      "sigma2": 0.000626
+    }
+  }
+}
